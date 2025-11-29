@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Organizador de Tarefas para TDAH</title>
+  <meta name="description" content="Organizador de tarefas gamificado, Pomodoro, prioridades simples, acessibilidade cognitiva." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="light">
+  <div class="app" id="app">
+    <aside class="sidebar" role="complementary" aria-label="Barra lateral">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">🗂️</div>
+        <div>
+          <h1>Organizador TDAH</h1>
+          <div class="subtitle">Foco • Clareza • Recompensa</div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h2 class="sr-only">Adicionar tarefa</h2>
+        <form id="taskForm" class="task-form" aria-describedby="taskHelp">
+          <label for="title">Título</label>
+          <input id="title" name="title" type="text" required placeholder="Ex: Lavar a louça" />
+
+          <label for="notes">Notas (passos curtos)</label>
+          <textarea id="notes" name="notes" rows="3" placeholder="Passo 1…"></textarea>
+
+          <label for="priority">Prioridade</label>
+          <select id="priority" name="priority">
+            <option value="high">Alta</option>
+            <option value="medium" selected>Média</option>
+            <option value="low">Baixa</option>
+          </select>
+
+          <div class="color-row" aria-hidden="true">
+            <button type="button" class="colorBtn" data-color="--danger" title="Alta">🔥</button>
+            <button type="button" class="colorBtn" data-color="--accent" title="Média">⚡</button>
+            <button type="button" class="colorBtn" data-color="--success" title="Baixa">🌿</button>
+          </div>
+
+          <div class="controls">
+            <button class="btn primary" type="submit">Adicionar</button>
+            <button class="btn ghost" type="button" id="quickFocus">Pomodoro</button>
+          </div>
+
+          <div id="taskHelp" class="helper">Use passos curtos. Prioridades em 3 níveis.</div>
+        </form>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Pomodoro</h3>
+        <div class="timer-compact" aria-live="polite">
+          <div id="timerCompactDisplay">25:00</div>
+          <div class="timer-controls">
+            <button class="btn small" id="startTimerCompact">▶</button>
+            <button class="btn small" id="pauseTimerCompact">⏸</button>
+            <button class="btn small" id="resetTimerCompact">⟲</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-section settings">
+        <h3>Configurações</h3>
+        <label><input type="checkbox" id="soundToggle" checked/> Som</label>
+        <label><input type="checkbox" id="visualToggle" checked/> Visual</label>
+        <label><input type="checkbox" id="reduceMotion"/> Reduzir movimento</label>
+
+        <div class="theme-row">
+          <button id="themeToggle" class="btn ghost">Alternar tema</button>
+        </div>
+
+        <div class="badges" aria-hidden="true">
+          <div class="badge" id="stars">⭐ 0</div>
+          <div class="badge" id="badges">🏅 0</div>
+        </div>
+
+        <div class="share-row">
+          <button class="btn" id="exportBtn">Exportar</button>
+          <button class="btn ghost" id="resetBtn">Reiniciar</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main" role="main">
+      <header class="main-header">
+        <div class="stats">
+          <div>Tarefas: <strong id="count">0</strong></div>
+          <div>Completas: <strong id="doneCount">0</strong></div>
+          <div>Progresso: <strong id="progress">0%</strong></div>
+        </div>
+
+        <div class="filter-row">
+          <label for="filter" class="sr-only">Filtrar</label>
+          <select id="filter">
+            <option value="all">Todas</option>
+            <option value="high">Alta</option>
+            <option value="medium">Média</option>
+            <option value="low">Baixa</option>
+            <option value="incomplete">Incompletas</option>
+          </select>
+        </div>
+      </header>
+
+      <section class="board" aria-live="polite" id="cards"></section>
+
+      <section class="pomodoro-panel panel" aria-label="Pomodoro">
+        <div class="pomodoro-header">
+          <h2>Pomodoro</h2>
+          <div class="subtitle">Blocos curtos para foco</div>
+        </div>
+
+        <div class="timer-large">
+          <div id="timerDisplay" class="time" aria-live="polite">25:00</div>
+          <div id="timerMeta" class="meta">Pronto</div>
+          <div class="timer-controls">
+            <button class="btn primary" id="startTimer">Iniciar</button>
+            <button class="btn ghost" id="pauseTimer">Pausar</button>
+            <button class="btn ghost" id="resetTimer">Reset</button>
+          </div>
+          <label for="pomodoroDuration" class="sr-only">Duração Pomodoro</label>
+          <input id="pomodoroDuration" type="number" min="5" max="60" value="25" />
+        </div>
+      </section>
+
+      <footer class="footer">
+        Design baseado em COGA — Clareza, Consistência, Suporte à memória.
+      </footer>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
